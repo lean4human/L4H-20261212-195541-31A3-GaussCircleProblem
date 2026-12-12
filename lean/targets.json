@@ -31,8 +31,8 @@
         "locator": "Section I, pp. 192–193. Equation 1.1 defines the circle remainder and Equation 1.5 states the conjectured pointwise bound for every positive exponent slack.",
         "path": "README.md",
         "prior_credit": "Carl Friedrich Gauss initiated the lattice-point counting problem and gave the geometric error bound linear in the radius. G. H. Hardy stated the pointwise conjecture and proved a corresponding average bound. Hardy and Edmund Landau established lower bounds. Xiaochun Li and Xuerui Yang, and subsequently Xi Cen, Xitao Gao, Cheng Zhang and Junyong Zhang, obtained sharper upper bounds in preprints.",
-        "revision": "e4c8e6edb530a379a89b6e1f41a7fd1a2a085ef0",
-        "sha256": "798b15fc2b265ca74f363833227421552afe939c747d570df97896a6941d4954"
+        "revision": "9fbdc42fa2a6fe735c2d3e8bada0d4ad1be14c13",
+        "sha256": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615"
       },
       "state": "preparing",
       "target_digest": "06279516662cb441550d1771a362581a83958803583f07ab642f3de4360294ed"
