@@ -24,6 +24,30 @@
           "value": "若猜想成立，就能结合已知下界确定逐点误差的最佳幂指数，刻画圆盘面积逼近整数格点数的精度。"
         }
       },
+      "review": {
+        "boundary_cases": "A point at distance exactly R is counted, the zero-radius disk contains the origin, and the estimate includes the threshold radius and every larger real radius.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts that the absolute circle remainder is at most C times R to the real power one half plus ε at every radius in that tail.",
+          "correspondence": "Substituting x = R² and taking the squared-radius slack to be half the radius slack preserves all quantifiers and doubles the base exponent. Including the origin can shift Hardy's remainder by at most one, which the bound absorbs on R ≥ 1. Lester and Wigman state the corresponding radius formulation. At any fixed large radius the closed count is the right-hand limit of the open count, so the uniform large-radius estimate persists at a boundary jump. [Lester and Wigman, equation (1.1)](https://arxiv.org/html/2305.03549v2#S1.E1).",
+          "definitions": "The Lean set contains ordered integer pairs whose squared distance from the origin is at most the squared real radius. The real error is the natural count cast to the reals minus the disk area.",
+          "hypotheses": "The Lean statement quantifies every positive real ε, then chooses real C > 0 and R₀ ≥ 1, and then quantifies every real R ≥ R₀.",
+          "reviewer": "site-review-CMm35M-c-s_XfizoIdLTCBuB-JpoQHLBgyzX4tGWStY",
+          "scope": "The target is the full circle estimate in equation (1.5). Hardy's equation (1.6) concerns the separate divisor error, and equation (1.7) bounds an average. The later preprint still records the circle estimate as Conjecture 1.1. [Hardy, p. 192](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=250) and [Hardy, p. 193](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=251). [Cen et al., Theorem 1.1](https://arxiv.org/html/2610.21730v1#S1.Thmtheorem1) and [Conjecture 1.1](https://arxiv.org/html/2610.21730v1#S1.SS3).",
+          "source_statement": "In Section I, equations (1.1) and (1.5), G. H. Hardy defines the circle remainder by a representation sum with a weak cutoff and proposes a pointwise bound of order x to the power one quarter plus every positive slack. The paper was read on 13 January 1916, and the journal record gives 1917 as the print year. [Hardy, p. 192](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=250) and [Hardy, p. 193](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=251). [Hardy journal record](https://doi.org/10.1112/plms/s2-15.1.192)."
+        },
+        "dependencies": "The frozen statement uses the standard Mathlib definitions of natural set cardinality, real absolute value and real powers. The fixed upstream open declaration uses the same remainder and an equivalent Big O bound with a vanishing slack. Palomar's circle results cover the linear upper bound, an oscillation lower bound and the exact floor sum. [Pinned Formal Conjectures declaration](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/GaussCircleProblem.lean#L83-L96) and [Palomar entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000072).",
+        "domains": "The ordered pairs have integer coordinates, the count is a natural number, and radius, area, remainder, slack and witnesses are real.",
+        "evidence": {
+          "audit_sha256": "c819db5c66fc30e006ed2b9a3ea3c06a1e9cc55899ef503feeb43455965e3fd4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c046642968de8a1d199c77f655d4b7c499137659fc79189b19d838b1d91aa0fc"
+        },
+        "nonvacuity": "For each positive slack, the estimate ranges over an unbounded real interval with strictly positive powered bases. Finite disk counts follow from bounded coordinates.",
+        "preparer": "site-publication-9fbdc42fa2a6fe735c2d3e8bada0d4ad1be14c13",
+        "reviewer": "site-review-CMm35M-c-s_XfizoIdLTCBuB-JpoQHLBgyzX4tGWStY",
+        "source_sha256": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615",
+        "target_digest": "06279516662cb441550d1771a362581a83958803583f07ab642f3de4360294ed"
+      },
       "source": {
         "authors": [
           "G. H. Hardy"
@@ -34,7 +58,7 @@
         "revision": "9fbdc42fa2a6fe735c2d3e8bada0d4ad1be14c13",
         "sha256": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "06279516662cb441550d1771a362581a83958803583f07ab642f3de4360294ed"
     }
   }
