@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real radius $R\\ge 0$",
+      "id": "real-radius",
+      "lean_fragment": "    ∀ R : ℝ, R₀ ≤ R →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "use the closed disk centered at the origin, including its boundary.",
+      "id": "closed-disk",
+      "lean_fragment": "(p.1 : ℝ) ^ 2 + (p.2 : ℝ) ^ 2 ≤ r ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define its integer lattice-point count and its signed error from the area by\n\n$$N(R)=\\#\\bigl\\{(m,n)\\in\\mathbb{Z}^2:m^2+n^2\\le R^2\\bigr\\},\\qquad E(R)=N(R)-\\pi R^2.$$",
+      "id": "integer-lattice-count",
+      "lean_fragment": "let count : ℝ → ℕ := fun r =>\n  Set.ncard {p : ℤ × ℤ | (p.1 : ℝ) ^ 2 + (p.2 : ℝ) ^ 2 ≤ r ^ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E(R)=N(R)-\\pi R^2",
+      "id": "area-and-signed-remainder",
+      "lean_fragment": "(count R : ℝ) - Real.pi * R ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$",
+      "id": "every-positive-slack",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each such $\\varepsilon$, do there exist real constants $C>0$ and $R_0\\ge 1$ such that",
+      "id": "constants-and-threshold",
+      "lean_fragment": "∃ C R₀ : ℝ, 0 < C ∧ 1 ≤ R₀ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|E(R)|\\le C R^{1/2+\\varepsilon}$ for every real $R\\ge R_0$?",
+      "id": "pointwise-power-bound",
+      "lean_fragment": "∀ R : ℝ, R₀ ≤ R →\n      |(count R : ℝ) - Real.pi * R ^ 2| ≤ C * Real.rpow R (1 / 2 + ε)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9fbdc42fa2a6fe735c2d3e8bada0d4ad1be14c13",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation counts lattice points in a closed disk and gives the pointwise inequality explicitly. Each positive exponent tolerance can have its own constant and starting radius.",
+      "credit": "Carl Friedrich Gauss initiated the counting problem and obtained a linear error bound in the radius. G. H. Hardy stated the pointwise conjecture and proved an averaged estimate. Hardy and Edmund Landau established lower bounds. Xiaochun Li and Xuerui Yang improved the classical upper bound, and Xi Cen, Xitao Gao, Cheng Zhang and Junyong Zhang reported a sharper bound in a later preprint. The Formal Conjectures authors recorded an equivalent open Lean statement.",
+      "motivation": "The area of a disk estimates how many integer lattice points it contains. The conjecture asks how closely that area tracks the count at every sufficiently large radius. Known lower bounds show why one half is the critical exponent.",
+      "statement": "For every real $\\varepsilon>0$, is \n\n$$E(R)=O_{\\varepsilon}\\!\\left(R^{1/2+\\varepsilon}\\right)\\qquad\\text{as } R\\to+\\infty?$$\n\nEquivalently, for each such $\\varepsilon$, do there exist real constants $C>0$ and $R_0\\ge 1$ such that $|E(R)|\\le C R^{1/2+\\varepsilon}$ for every real $R\\ge R_0$?",
+      "title": "Gauss circle problem"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确计入闭圆盘边界上的格点，并把误差上界写成逐点不等式。每个正的指数余量都可以有自己的常数和起始半径。",
+      "credit": "卡尔·弗里德里希·高斯开创了这一计数问题，并给出了随半径线性增长的误差上界。戈弗雷·哈罗德·哈代提出逐点猜想并证明了平均估计。哈代和埃德蒙·朗道建立了下界。Xiaochun Li 和 Xuerui Yang 改进了经典上界，Xi Cen、Xitao Gao、Cheng Zhang 和 Junyong Zhang 在后续预印本中给出了更强的上界。Formal Conjectures 作者组登记了等价的开放 Lean 命题。",
+      "motivation": "圆盘面积可以用来估计其中的整数格点数。猜想问的是，在每个充分大的半径处，这项估计能有多精确。已知下界说明，二分之一是这里的临界指数。",
+      "statement": "对于每个实数 $\\varepsilon>0$，当 $R\\to+\\infty$ 时是否有\n\n$$E(R)=O_{\\varepsilon}\\!\\left(R^{1/2+\\varepsilon}\\right)?$$\n\n等价地，对每个这样的 $\\varepsilon$，是否存在实常数 $C>0$ 和 $R_0\\ge 1$，使每个实数 $R\\ge R_0$ 都满足 $|E(R)|\\le C R^{1/2+\\varepsilon}$？",
+      "title": "高斯圆问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195541-31A3-GaussCircleProblem",
+  "review_scope": {
+    "boundary_cases": "A point at distance exactly R is counted, the zero-radius disk contains the origin, and the estimate includes the threshold radius and every larger real radius.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts that the absolute circle remainder is at most C times R to the real power one half plus ε at every radius in that tail.",
+      "correspondence": "Substituting x = R² and taking the squared-radius slack to be half the radius slack preserves all quantifiers and doubles the base exponent. Including the origin can shift Hardy's remainder by at most one, which the bound absorbs on R ≥ 1. Lester and Wigman state the corresponding radius formulation. At any fixed large radius the closed count is the right-hand limit of the open count, so the uniform large-radius estimate persists at a boundary jump. [Lester and Wigman, equation (1.1)](https://arxiv.org/html/2305.03549v2#S1.E1).",
+      "definitions": "The Lean set contains ordered integer pairs whose squared distance from the origin is at most the squared real radius. The real error is the natural count cast to the reals minus the disk area.",
+      "hypotheses": "The Lean statement quantifies every positive real ε, then chooses real C > 0 and R₀ ≥ 1, and then quantifies every real R ≥ R₀.",
+      "reviewer": "site-review-CMm35M-c-s_XfizoIdLTCBuB-JpoQHLBgyzX4tGWStY",
+      "scope": "The target is the full circle estimate in equation (1.5). Hardy's equation (1.6) concerns the separate divisor error, and equation (1.7) bounds an average. The later preprint still records the circle estimate as Conjecture 1.1. [Hardy, p. 192](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=250) and [Hardy, p. 193](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=251). [Cen et al., Theorem 1.1](https://arxiv.org/html/2610.21730v1#S1.Thmtheorem1) and [Conjecture 1.1](https://arxiv.org/html/2610.21730v1#S1.SS3).",
+      "source_statement": "In Section I, equations (1.1) and (1.5), G. H. Hardy defines the circle remainder by a representation sum with a weak cutoff and proposes a pointwise bound of order x to the power one quarter plus every positive slack. The paper was read on 13 January 1916, and the journal record gives 1917 as the print year. [Hardy, p. 192](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=250) and [Hardy, p. 193](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=251). [Hardy journal record](https://doi.org/10.1112/plms/s2-15.1.192)."
+    },
+    "dependencies": "The frozen statement uses the standard Mathlib definitions of natural set cardinality, real absolute value and real powers. The fixed upstream open declaration uses the same remainder and an equivalent Big O bound with a vanishing slack. Palomar's circle results cover the linear upper bound, an oscillation lower bound and the exact floor sum. [Pinned Formal Conjectures declaration](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/GaussCircleProblem.lean#L83-L96) and [Palomar entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000072).",
+    "domains": "The ordered pairs have integer coordinates, the count is a natural number, and radius, area, remainder, slack and witnesses are real.",
+    "nonvacuity": "For each positive slack, the estimate ranges over an unbounded real interval with strictly positive powered bases. Finite disk counts follow from bounded coordinates.",
+    "preparer": "site-publication-9fbdc42fa2a6fe735c2d3e8bada0d4ad1be14c13",
+    "reviewer": "site-review-CMm35M-c-s_XfizoIdLTCBuB-JpoQHLBgyzX4tGWStY",
+    "source_sha256": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615",
+    "target_digest": "06279516662cb441550d1771a362581a83958803583f07ab642f3de4360294ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "G. H. Hardy"
+    ],
+    "locator": "Section I, pp. 192–193. Equation 1.1 defines the circle remainder and Equation 1.5 states the conjectured pointwise bound for every positive exponent slack.",
+    "path": "README.md",
+    "prior_credit": "Carl Friedrich Gauss initiated the lattice-point counting problem and gave the geometric error bound linear in the radius. G. H. Hardy stated the pointwise conjecture and proved a corresponding average bound. Hardy and Edmund Landau established lower bounds. Xiaochun Li and Xuerui Yang, and subsequently Xi Cen, Xitao Gao, Cheng Zhang and Junyong Zhang, obtained sharper upper bounds in preprints.",
+    "revision": "9fbdc42fa2a6fe735c2d3e8bada0d4ad1be14c13",
+    "sha256": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615"
+  },
+  "source_digest": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615",
+  "sources": {
+    "README.md": {
+      "sha256": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet count : ℝ → ℕ := fun r =>\n  Set.ncard {p : ℤ × ℤ | (p.1 : ℝ) ^ 2 + (p.2 : ℝ) ^ 2 ≤ r ^ 2}\n∀ ε : ℝ, 0 < ε →\n  ∃ C R₀ : ℝ, 0 < C ∧ 1 ≤ R₀ ∧\n    ∀ R : ℝ, R₀ ≤ R →\n      |(count R : ℝ) - Real.pi * R ^ 2| ≤ C * Real.rpow R (1 / 2 + ε)\n)\n",
+    "state": "preparing",
+    "target_digest": "06279516662cb441550d1771a362581a83958803583f07ab642f3de4360294ed"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The definition includes radius zero, at which the count is one, while the estimate starts at a threshold at least one. The local squared-distance count also has a value at negative inputs, which the final quantifiers never use.",
+      "clause": "real-radius",
+      "conclusion": "The pointwise estimate applies to every real radius in the tail beginning at R₀.",
+      "definitions": "The variable R is a radius, so the squared-radius parameter x in Hardy's equation is R squared.",
+      "dependencies": "The substitution x = R² is an increasing bijection from nonnegative real radii to nonnegative real squared radii and carries large-radius tails to large-x tails.",
+      "hypotheses": "The conjunct 1 ≤ R₀ and the antecedent R₀ ≤ R force every radius in the estimate to be positive.",
+      "nonvacuity": "For every finite real R₀, both R₀ and all strictly larger real numbers satisfy the radius antecedent.",
+      "quantifiers": "The last universal quantifier ranges over all real values of R, including nonintegral radii.",
+      "scope_and_credit": "Hardy's Section I uses squared radius, and Lester and Wigman's Section 1, equation (1.1), gives the corresponding conjecture in the radius variable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality qualifies for membership, so at radius one the origin and the four signed unit coordinate vectors are counted.",
+      "clause": "closed-disk",
+      "conclusion": "The weak inequality selects exactly the integer points of the closed Euclidean disk centered at the origin.",
+      "definitions": "The sum of the two real coordinate squares is the squared Euclidean distance from p to the origin.",
+      "dependencies": "For r ≥ 0, the squared-distance test is equivalent to Metric.closedBall membership in the pinned upstream definition of N.",
+      "hypotheses": "For nonnegative r, taking square roots preserves the comparison between this squared distance and r squared.",
+      "nonvacuity": "At radii whose squares are sums of two integer squares, the equality case contributes actual lattice points.",
+      "quantifiers": "The membership predicate tests every ordered integer pair p independently at each radius r.",
+      "scope_and_credit": "Hardy's equation (1.1) uses n ≤ x, and Cen, Gao, Zhang and Zhang use the same weak cutoff in their definition of the remainder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin is counted once, and distinct qualifying sign choices or coordinate permutations are distinct lattice points.",
+      "clause": "integer-lattice-count",
+      "conclusion": "The Lean count equals the number of distinct ordered integer pairs in the disk, with each qualifying point contributing one.",
+      "definitions": "Set.ncard gives the natural-number cardinality of the set of qualifying pairs.",
+      "dependencies": "The canonical casts of the integer coordinates into the reals preserve their values and make the distance test valid for arbitrary real radii.",
+      "hypotheses": "For a nonnegative finite radius, each qualifying coordinate has absolute value at most the radius, so the set is contained in a finite integer box.",
+      "nonvacuity": "The origin belongs to every disk under review, and the finite box justifies using the finite-cardinality branch of Set.ncard.",
+      "quantifiers": "For each real input r, the set comprehension ranges over both integer coordinates of every ordered pair.",
+      "scope_and_credit": "Grouping nonzero lattice points by the positive integer n equal to the sum of their coordinate squares recovers Hardy's representation counts. Including the origin contributes at most one extra point under a convention that starts the summation at one. Even when the origin convention differs, the two estimates are equivalent because the comparison power is at least one for R ≥ 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius one the signed remainder is 5 minus π, and at radius zero it is one.",
+      "clause": "area-and-signed-remainder",
+      "conclusion": "The expression computes the signed real difference between the lattice count and the disk area.",
+      "definitions": "Real.pi times R squared is the area of the disk, and the cast embeds the natural-number count into the real numbers before subtraction.",
+      "dependencies": "The area term πx in Hardy's equation (1.1) becomes πR² upon substituting x = R².",
+      "hypotheses": "The geometric area identity applies at all nonnegative radii used by the manuscript and at every radius in the Lean conclusion.",
+      "nonvacuity": "The count is locally constant between consecutive lattice radii while the area strictly increases at positive radii, so the remainder varies even across intervals without boundary crossings.",
+      "quantifiers": "The area subtraction is evaluated separately at the same R as the lattice count.",
+      "scope_and_credit": "Hardy's decomposition singles out the circle remainder P(x), and the pinned upstream definition E uses this same count-minus-area sign.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication leaves the zero-slack endpoint outside its hypothesis and admits slacks arbitrarily close to zero.",
+      "clause": "every-positive-slack",
+      "conclusion": "For each positive ε the remaining proposition asks for a bound with radius exponent one half plus ε.",
+      "definitions": "The parameter ε measures the excess of the radius exponent over one half.",
+      "dependencies": "A positive squared-radius slack η gives the radius slack ε = 2η, and every positive radius slack is reached by choosing η = ε/2.",
+      "hypotheses": "Strict positivity of ε is the only condition on the slack.",
+      "nonvacuity": "Every positive δ yields a required instance at ε = δ, including values smaller than the gap between a known upper-bound exponent and one half.",
+      "quantifiers": "The outer universal quantifier ranges over all positive real exponent slacks before the constants are chosen.",
+      "scope_and_credit": "The quantifier matches the words “for all positive values of ε” immediately following the conjectured inequalities on Hardy's page 193.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing any eventual threshold to at least one preserves its bound, and the stated weak comparison includes the selected threshold itself.",
+      "clause": "constants-and-threshold",
+      "conclusion": "For each positive slack the same multiplier bounds the absolute remainder at every radius beyond the chosen threshold.",
+      "definitions": "The constant C is a positive real multiplier, and R₀ is a real starting radius.",
+      "dependencies": "This order of quantifiers is the absolute-value definition of the ε-dependent Big O in the manuscript.",
+      "hypotheses": "The conjunction explicitly requires C > 0 and R₀ ≥ 1.",
+      "nonvacuity": "A finite threshold leaves an unbounded set of real radii, so choosing it cannot remove the eventual estimate.",
+      "quantifiers": "The existential quantifiers for C and R₀ come after ε and before the universal quantifier for R, so the witnesses may depend on ε and work uniformly over the whole tail.",
+      "scope_and_credit": "The witnesses express the eventual pointwise estimate in Hardy's equation (1.5). His equation (1.7) instead quantifies an averaged absolute remainder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality allows equality at the bound, applies to both signs of the remainder, and includes lattice points on the disk boundary at the threshold radius.",
+      "clause": "pointwise-power-bound",
+      "conclusion": "The inequality gives the pointwise absolute bound with radius exponent one half plus ε and with a weak upper comparison.",
+      "definitions": "Real.rpow uses a real exponent, and the bars denote the absolute value of the signed real remainder.",
+      "dependencies": "Hardy's x raised to one quarter plus η becomes R raised to one half plus 2η. For the upstream vanishing-slack form, a slack tending to zero is eventually at most any fixed ε. Conversely, for R > 1 the quotient log(max(1, |E(R)| / sqrt(R))) / log(R) is a nonnegative slack tending to zero under the all-slack bounds, and it gives the upstream bound with constant one. For any fixed δ > 0, the all-slack bound makes that logarithmic quotient at most δ plus log(max(1,Cδ)) divided by log(R) on a sufficiently large tail, which proves convergence to zero.",
+      "hypotheses": "The radius in the powered term is positive because R ≥ R₀ ≥ 1.",
+      "nonvacuity": "The assertion requires a finite uniform ratio bound on a whole tail for each slack. Its negation therefore requires some positive slack for which the ratio exceeds every positive C at arbitrarily large radii.",
+      "quantifiers": "For each ε and its chosen witnesses C and R₀, the weak inequality must hold at every real R greater than or equal to R₀.",
+      "scope_and_credit": "Cen, Gao, Zhang and Zhang, arXiv:2610.21730v1, Theorem 1.1, obtain radius exponent 209/335 plus every positive slack, which is larger than one half at the base exponent. Their Conjecture 1.1 retains Hardy's one-quarter base exponent in squared radius.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c046642968de8a1d199c77f655d4b7c499137659fc79189b19d838b1d91aa0fc",
+  "repository": "lean4human/L4H-20261212-195541-31A3-GaussCircleProblem",
+  "reviewer_operation": "site-review-CMm35M-c-s_XfizoIdLTCBuB-JpoQHLBgyzX4tGWStY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The scanned opening carries Hardy's name and the reading date of 13 January 1916. The print year 1917 is recorded under DOI 10.1112/plms/s2-15.1.192. On p. 192, (1.1) is the sum of r(n) over n ≤ x, equal to πx plus P(x). On p. 193, (1.5) states P(x) = O(x^(1/4+η)) “for all positive values of ε, though this has never been proved.” Here η denotes Hardy's positive slack. His (1.7) is the circle estimate averaged in x, and (1.6) concerns the distinct divisor remainder. [Hardy, p. 192](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=250) and [Hardy, p. 193](https://archive.org/download/london-mathematical-society-proceedings_1916-1917_15/london-mathematical-society-proceedings_1916-1917_15.pdf#page=251). [Hardy journal record](https://doi.org/10.1112/plms/s2-15.1.192).\n\nAt x = R² the sum of two integer squares condition becomes the closed-radius disk condition, and πx becomes πR². Grouping by the sum of squares recovers the representation sum up to the possible unit contribution of the origin, which is bounded by the comparison power on R ≥ 1. The relation ε = 2η sends all positive squared-radius slacks bijectively to all positive radius slacks. The frozen ordering of quantifiers exactly expresses the pointwise Big O. A proof would answer Hardy affirmatively, and a proof of the negation would yield a positive slack for which no eventual constant works.\n\nLester and Wigman restate the radius form in equation (1.1). Li and Yang's arXiv:2308.14859v2, Theorem 1.2, gives the squared-radius exponent 0.3144831759741... plus any positive slack, hence radius exponent approximately 0.62896635 plus slack. Bourgain and Watt's arXiv:1709.04340v1, Theorem 2, gives 517/1648 plus slack in squared radius, or 517/824 in radius before slack. Cen, Gao, Zhang and Zhang's arXiv:2610.21730v1, Theorem 1.1, gives 209/670 plus slack for real squared radii X ≥ 4, or 209/335 plus slack for real radii R ≥ 2. All these base exponents in radius exceed one half. The Cen et al. preprint explicitly restates Hardy's estimate as Conjecture 1.1. Lamzouri's Theorem 1.1 supplies a negative oscillation lower bound, whose logarithmic factors fit within every positive power of the radius. [Lester and Wigman, equation (1.1)](https://arxiv.org/html/2305.03549v2#S1.E1), [Li and Yang, Theorem 1.2](https://arxiv.org/html/2308.14859v2#S1.Thmtheorem2), [Bourgain and Watt, Theorem 2](https://arxiv.org/pdf/1709.04340v1#page=1), and [Lamzouri, Theorem 1.1](https://arxiv.org/html/2605.21476v1#S1.Thmthm1). [Cen et al., Theorem 1.1](https://arxiv.org/html/2610.21730v1#S1.Thmtheorem1) and [Conjecture 1.1](https://arxiv.org/html/2610.21730v1#S1.SS3).\n\nThe pinned upstream Lean blob 73c1a85d3da557b165d4eff6164383724bdf9439 defines the same closed-ball count and signed remainder at lines 49–56. Its open declaration error_isBigO is mathematically equivalent to the frozen bound by the vanishing-slack argument in the pointwise clause. The circle theorems in Palomar entry PALOMAR-2026-12-05-000072 address only the weaker linear upper bound, the lower bound and the floor sum. [Pinned Formal Conjectures declaration](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/GaussCircleProblem.lean#L83-L96) and [Palomar entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000072).\n\nThe English and Chinese statements and assumptions agree with their frozen manuscript sections, and the supplied KaTeX 0.19.1 rendered all nineteen delimited formulas in strict mode. The target digest was recomputed from the frozen bytes. Lean correspondence was assessed by reading the source and the pinned upstream statement.",
+  "source_digest": "d1392251300cc2d56702632ef9ef95e0c51f3ad6233f2616bbcd221e24906615",
+  "target_id": "proposition"
+}
